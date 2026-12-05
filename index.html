@@ -148,6 +148,10 @@
   <ul id="projects"></ul>
 
   <hr>
+  <h2>Groups I contributed to</h2>
+  <ul id="contributed"></ul>
+
+  <hr>
   <p class="note">This website was built with the help of AI, as I don't currently have the budget to hire a professional web developer.</p>
 </main>
 
@@ -446,6 +450,44 @@
       type: 'game',
       placeId: 130580316728867,
       fallback: { site: 'Roblox', title: 'Underbound', desc: 'A Roblox game.' }
+    },
+    {
+      name: "Aurora's Randomizer (abandoned)",
+      url: 'https://www.roblox.com/games/14062998949/Auroras-Randomizer',
+      type: 'game',
+      placeId: 14062998949,
+      fallback: { site: 'Roblox', title: "Aurora's Randomizer", desc: 'An abandoned Roblox game.' }
+    },
+    {
+      name: 'rift night!!! (abandoned)',
+      url: 'https://www.roblox.com/games/9717664672/rift-night',
+      type: 'game',
+      placeId: 9717664672,
+      fallback: { site: 'Roblox', title: 'rift night!!!', desc: 'An abandoned Roblox game.' }
+    }
+  ];
+
+  var CONTRIBUTED = [
+    {
+      name: 'Sinova Studio',
+      url: 'https://www.roblox.com/communities/16317564/Sinova-Studio',
+      type: 'group',
+      groupId: 16317564,
+      fallback: { site: 'Roblox', title: 'Sinova Studio', desc: 'A Roblox community.' }
+    },
+    {
+      name: 'Andre Nicholas UGC',
+      url: 'https://www.roblox.com/communities/17225278/Andre-Nicholas-UGC',
+      type: 'group',
+      groupId: 17225278,
+      fallback: { site: 'Roblox', title: 'Andre Nicholas UGC', desc: 'A Roblox community.' }
+    },
+    {
+      name: 'Crumbled Dev Team',
+      url: 'https://www.roblox.com/communities/55141036/Crumbled-Dev-Team',
+      type: 'group',
+      groupId: 55141036,
+      fallback: { site: 'Roblox', title: 'Crumbled Dev Team', desc: 'A Roblox community.' }
     }
   ];
 
@@ -613,6 +655,7 @@
 
   render(LINKS, document.getElementById('links'));
   render(PROJECTS, document.getElementById('projects'));
+  render(CONTRIBUTED, document.getElementById('contributed'));
 })();
 </script>
 </body>
