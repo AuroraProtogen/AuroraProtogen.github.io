@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Aurora Protogen</title>
+<meta name="description" content="Aurora's Dev Portfolio">
+<meta name="theme-color" content="#4f4a8a">
+<link rel="canonical" href="https://auroraprotogen.github.io/">
+<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/AuroraProtogen/PortfolioAssets@main/websiteicon.png">
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/AuroraProtogen/PortfolioAssets@main/websiteicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aurora Protogen">
+<meta property="og:title" content="Aurora Protogen">
+<meta property="og:description" content="Aurora's Dev Portfolio">
+<meta property="og:url" content="https://auroraprotogen.github.io/">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/AuroraProtogen/PortfolioAssets@main/websiteicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aurora Protogen">
+<meta name="twitter:description" content="Aurora's Dev Portfolio">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/AuroraProtogen/PortfolioAssets@main/websiteicon.png">
+<style>
+  :root{--bg:#000;--ink:#fff;--muted:#9a9ab8;--accent:#ffd400;--line:#000;--outline:1px 0 var(--line),-1px 0 var(--line),0 1px var(--line),0 -1px var(--line),1px 1px var(--line),-1px -1px var(--line),1px -1px var(--line),-1px 1px var(--line)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Determination Sans Web","Courier New",monospace;font-size:1.5rem;line-height:1.45;text-shadow:var(--outline)}
+  main{max-width:640px;margin:0 auto;padding:48px 20px 72px}
+  h1{font-weight:400;font-size:clamp(2.6rem,10vw,4.2rem);line-height:1.1;margin:0 0 6px;text-transform:uppercase}
+  h2{font-weight:400;font-size:1.5rem;color:var(--accent);margin:0 0 10px;text-transform:uppercase}
+  .sub{color:var(--muted);margin:0 0 24px}
+  .head{display:flex;align-items:center;gap:16px;margin:0 0 6px}
+  .head h1{margin:0;min-width:0}
+  .avatar{width:clamp(64px,16vw,96px);height:clamp(64px,16vw,96px);flex:none;border:4px solid #fff;background:#111;object-fit:cover}
+  hr{border:0;border-top:4px dotted #333;margin:30px 0}
+  .stage{width:100%;aspect-ratio:16/9;border:4px solid #fff;position:relative;overflow:hidden;background:#000}
+  .layer{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+  .layer.on{opacity:1}
+  .layer .media{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px);transform:scale(1.04)}
+  .stage .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:var(--muted);font-size:1.2rem}
+  .music{position:fixed;right:12px;bottom:12px;z-index:20;width:224px;max-width:calc(100vw - 24px);background:#000;border:4px solid #fff;outline:4px solid #000;border-radius:0;padding:8px;text-shadow:none}
+  .music .art{width:200px;height:200px;overflow:hidden;background:#111;outline:3px solid #fff}
+  .music .art iframe{display:block;width:100%;height:100%}
+  .music .ttl{font-size:1.05rem;color:var(--accent);line-height:1.2;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .music .hint{font-size:.8rem;color:var(--muted)}
+  .music .ctl{display:flex;align-items:center;gap:4px;margin-top:4px}
+  .music .ctl .sp{flex:1}
+  .music button{all:unset;cursor:pointer;display:grid;place-items:center;color:#b3b3b3;width:26px;height:26px;border-radius:50%}
+  .music button:hover,.music button:focus-visible{color:#fff}
+  .music button svg{width:16px;height:16px;fill:currentColor}
+  .music #m-play{background:#fff;color:#000;width:30px;height:30px}
+  .music #m-play:hover,.music #m-play:focus-visible{color:#000;transform:scale(1.06)}
+  .music #m-play .i-pause{display:none}
+  .music #m-play.playing .i-play{display:none}
+  .music #m-play.playing .i-pause{display:block}
+  .music #m-mute .i-off{display:none}
+  .music #m-mute.muted .i-on{display:none}
+  .music #m-mute.muted .i-off{display:block}
+  .music .seek{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#b3b3b3;margin-top:2px}
+  .music .seek span{min-width:28px;text-align:center}
+  .music input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:6px;border-radius:0;margin:0;cursor:pointer;background:linear-gradient(to right,#4f4a8a var(--p,0%),#1f1f1f var(--p,0%))}
+  .music input[type=range]:hover{background:linear-gradient(to right,#4f4a8a var(--p,0%),#1f1f1f var(--p,0%))}
+  .music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0}
+  .music input[type=range]:hover::-webkit-slider-thumb{opacity:1}
+  .music input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+  .music .ctl input{flex:none;width:52px}
+  @media (max-width:700px){
+    .music{position:static;margin:0 auto 32px;box-shadow:none}
+  }
+  ul{list-style:none;margin:0;padding:0}
+  li{margin:2px 0}
+  li a,li span.t{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+  li a::before,li span.t::before{content:"";width:14px;height:12px;flex:none;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}
+  li a:hover{color:var(--accent)}
+  li a{cursor:pointer}
+  p{margin:0 0 10px}
+  .row{display:flex;gap:10px}
+  .row .d{flex:1;border-bottom:3px dotted #333;transform:translateY(-8px)}
+  .v{color:var(--accent)}
+  .note{color:var(--muted);font-size:1.2rem}
+  .url{margin:0 0 12px 26px}
+  .url:empty{display:none}
+  .url a{display:inline;gap:0}
+  .url a::before{content:none}
+  .url .link a{color:var(--accent);font-size:1.15rem;word-break:break-all}
+  .url a:hover{text-decoration:underline}
+  .embed{max-width:480px;margin:8px 4px 4px;background:#000;border:4px solid #fff;outline:4px solid #000;padding:10px 16px 14px;display:flex;gap:14px;align-items:flex-start}
+  .embed .body{flex:1;min-width:0}
+  .embed .site{font-size:1rem;color:var(--muted);text-transform:uppercase}
+  .embed .title{display:block;font-size:1.35rem;color:var(--accent);margin:2px 0 6px}
+  .embed .desc{font-size:1.2rem;color:#fff;overflow-wrap:anywhere}
+  .embed .desc::before{content:"* "}
+  .embed .thumb{width:72px;height:72px;flex:none;border:3px solid #fff;object-fit:cover;background:#111}
+  .embed .state{color:var(--muted)}
+  .embed .stats{font-size:1.05rem;color:var(--muted);margin-bottom:6px}
+  .embed{position:relative;overflow:hidden}
+  .embed .bg{position:absolute;inset:-14px;background-size:cover;background-position:center;filter:blur(10px);opacity:.5;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to left,#000 0%,transparent 85%);mask-image:linear-gradient(to left,#000 0%,transparent 85%)}
+  .embed .body,.embed .thumb{position:relative;z-index:1}
+  .embed .more{all:unset;cursor:pointer;display:block;margin-top:6px;color:var(--accent);font-size:1.1rem}
+  .embed .more:hover,.embed .more:focus-visible{text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="head">
+    <img class="avatar" id="avatar" alt="Aurora's Roblox avatar" hidden>
+    <h1>Aurora Protogen</h1>
+  </div>
+  <p class="sub">20 year old Roblox programmer who also tries to animate.</p>
+
+  <div class="stage" id="stage" role="region" aria-label="Showcase"></div>
+
+  <hr>
+  <h2>Links</h2>
+  <ul id="links"></ul>
+
+  <hr>
+  <h2>About</h2>
+  <p>Hey, I'm a 20 year old Roblox programmer. Scripting is what I do best, and it's what I spend most of my time on.</p>
+  <p>I have around 2-3 years of experience in Roblox programming, so I'm kinda ass.</p>
+  <p>I also try to animate on Roblox. I'm not great at it yet, but I'm practicing and getting better.</p>
+
+  <hr>
+  <h2>Rates</h2>
+  <div class="row"><span>Commissions</span><span class="d"></span><span class="v">€10 - €200</span></div>
+  <div class="row"><span>Part-time</span><span class="d"></span><span class="v">from €250 / mo</span></div>
+  <div class="row"><span>Full-time</span><span class="d"></span><span class="v">from €500 / mo</span></div>
+  <p class="note">Commission prices depend on how complex the task is. Prices might vary if I really need the money lol.</p>
+
+  <hr>
+  <h2>Skills</h2>
+  <ul>
+    <li><span class="t">Roblox programming: my main skill, 2-3 years of experience</span></li>
+    <li><span class="t">Roblox animation: beginner, still learning</span></li>
+  </ul>
+
+  <hr>
+  <h2>Languages</h2>
+  <ul>
+    <li><span class="t">Spanish: my main language</span></li>
+    <li><span class="t">English: I can talk in it too</span></li>
+  </ul>
+
+  <hr>
+  <h2>Projects</h2>
+  <ul id="projects"></ul>
+
+  <hr>
+  <p class="note">This website was built with the help of AI, as I don't currently have the budget to hire a professional web developer.</p>
+</main>
+
+<div class="music" id="music" role="region" aria-label="Music player">
+  <div class="art"><div id="yt"></div></div>
+  <div class="ttl" id="m-title">Loading...</div>
+  <div class="hint" id="music-cap">Click anywhere for sound</div>
+  <div class="ctl">
+      <button type="button" id="m-back" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg></button>
+      <button type="button" id="m-play" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button type="button" id="m-fwd" aria-label="Skip 10 seconds"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      <span class="sp"></span>
+    <button type="button" id="m-mute" aria-label="Mute or unmute"><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z"/></svg></button>
+    <input type="range" id="m-vol" min="0" max="100" value="60" aria-label="Volume">
+  </div>
+  <div class="seek"><span id="m-time">0:00</span><input type="range" id="m-seek" min="0" max="1000" value="0" aria-label="Seek"><span id="m-dur">0:00</span></div>
+</div>
+
+<script>
+(function () {
+  var SITE = {
+    user: 'AuroraProtogen',
+    repo: 'PortfolioAssets',
+    branch: 'main',
+    folder: 'showcaseContent',
+    font: 'DeterminationSans.ttf',
+    imageSeconds: 6
+  };
+
+  var configured = SITE.user.indexOf('YOUR-') !== 0;
+  var CDN = 'https://cdn.jsdelivr.net/gh/' + SITE.user + '/' + SITE.repo + '@' + SITE.branch;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function getJSON(url) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    return fetch(url, { signal: ctrl.signal }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  if (configured && 'FontFace' in window) {
+    var ff = new FontFace('Determination Sans Web', 'url("' + CDN + '/' + encodeURIComponent(SITE.font) + '")');
+    ff.load().then(function (f) { document.fonts.add(f); }).catch(function () {});
+  }
+
+  var VIDEO_ID = 'sbzmYjE49N4';
+  var yt = null, wantSound = false, dragging = false;
+  function $(id) { return document.getElementById(id); }
+  var elTitle = $('m-title'), btnPlay = $('m-play'), btnMute = $('m-mute');
+  var rngVol = $('m-vol'), rngSeek = $('m-seek'), elTime = $('m-time'), elDur = $('m-dur'), elHint = $('music-cap');
+  function paint(r) { r.style.setProperty('--p', (r.value / r.max * 100) + '%'); }
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var r = s % 60;
+    return Math.floor(s / 60) + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function refresh() {
+    if (!yt || !yt.getPlayerState) return;
+    btnPlay.classList.toggle('playing', yt.getPlayerState() === 1);
+    btnMute.classList.toggle('muted', yt.isMuted());
+    var d = yt.getDuration() || 0, t = yt.getCurrentTime() || 0;
+    if (!dragging && d) rngSeek.value = Math.round(t / d * 1000);
+    paint(rngSeek);
+    paint(rngVol);
+    elTime.textContent = fmt(t);
+    elDur.textContent = fmt(d);
+    var data = yt.getVideoData && yt.getVideoData();
+    if (data && data.title) elTitle.textContent = data.title;
+  }
+  function removeFirst() {
+    ['pointerdown', 'keydown'].forEach(function (ev) {
+      document.removeEventListener(ev, firstInteraction);
+    });
+    elHint.style.display = 'none';
+  }
+  function unmute() {
+    wantSound = true;
+    if (!yt || !yt.unMute) return;
+    yt.unMute();
+    yt.setVolume(+rngVol.value);
+    yt.playVideo();
+    removeFirst();
+    refresh();
+  }
+  function firstInteraction(e) {
+    if (e.target && e.target.closest && e.target.closest('.music')) return;
+    unmute();
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, firstInteraction);
+  });
+
+  btnPlay.addEventListener('click', function () {
+    if (!yt || !yt.getPlayerState) return;
+    if (yt.getPlayerState() === 1) yt.pauseVideo(); else yt.playVideo();
+    setTimeout(refresh, 150);
+  });
+  $('m-back').addEventListener('click', function () {
+    if (yt && yt.seekTo) yt.seekTo(0, true);
+  });
+  $('m-fwd').addEventListener('click', function () {
+    if (yt && yt.seekTo) yt.seekTo(Math.min((yt.getCurrentTime() || 0) + 10, yt.getDuration() || 0), true);
+  });
+  btnMute.addEventListener('click', function () {
+    if (!yt || !yt.isMuted) return;
+    if (yt.isMuted()) { unmute(); } else { yt.mute(); removeFirst(); refresh(); }
+  });
+  rngVol.addEventListener('input', function () {
+    paint(rngVol);
+    if (!yt || !yt.setVolume) return;
+    yt.setVolume(+rngVol.value);
+    if (+rngVol.value > 0 && yt.isMuted()) { yt.unMute(); removeFirst(); }
+    refresh();
+  });
+  rngSeek.addEventListener('input', function () {
+    dragging = true;
+    paint(rngSeek);
+    var d = yt && yt.getDuration ? yt.getDuration() : 0;
+    elTime.textContent = fmt(rngSeek.value / 1000 * d);
+  });
+  rngSeek.addEventListener('change', function () {
+    if (yt && yt.seekTo) yt.seekTo(rngSeek.value / 1000 * (yt.getDuration() || 0), true);
+    dragging = false;
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    var vars = { autoplay: 1, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0,
+                 controls: 0, disablekb: 1, modestbranding: 1 };
+    if (location.protocol === 'http:' || location.protocol === 'https:') vars.origin = location.origin;
+    yt = new YT.Player('yt', {
+      width: '200',
+      height: '200',
+      videoId: VIDEO_ID,
+      playerVars: vars,
+      events: {
+        onReady: function (e) {
+          e.target.mute();
+          e.target.setVolume(+rngVol.value);
+          e.target.playVideo();
+          if (wantSound) unmute();
+          refresh();
+        },
+        onStateChange: refresh,
+        onError: function () {
+          elTitle.textContent = "Couldn't play it here. ";
+          var a = document.createElement('a');
+          a.href = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
+          a.textContent = 'Open on YouTube';
+          a.style.color = '#fff';
+          elTitle.appendChild(a);
+        }
+      }
+    });
+  };
+  setInterval(refresh, 500);
+  var ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  var avatar = document.getElementById('avatar');
+  getJSON('https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=2028305729&size=150x150&format=Png')
+    .then(function (res) {
+      var url = res && res.data && res.data[0] && res.data[0].imageUrl;
+      if (!url) return;
+      avatar.addEventListener('load', function () { avatar.hidden = false; });
+      avatar.src = url;
+    }).catch(function () {});
+
+  var stage = document.getElementById('stage');
+  var MEDIA = /\.(mp4|webm|gif|png|jpe?g|webp)$/i;
+  var VIDEO = /\.(mp4|webm)$/i;
+
+  function say(text) {
+    stage.textContent = '';
+    stage.appendChild(el('div', 'empty', text));
+  }
+
+  function listFiles() {
+    var api = 'https://api.github.com/repos/' + SITE.user + '/' + SITE.repo +
+              '/contents/' + SITE.folder + '?ref=' + SITE.branch;
+    return getJSON(api).then(function (items) {
+      return items.filter(function (i) { return i.type === 'file'; })
+                  .map(function (i) { return i.name; });
+    }).catch(function () {
+      var prefix = '/' + SITE.folder + '/';
+      return getJSON('https://data.jsdelivr.com/v1/packages/gh/' + SITE.user + '/' + SITE.repo +
+                     '@' + SITE.branch + '?structure=flat').then(function (d) {
+        return d.files.map(function (f) { return f.name; })
+          .filter(function (n) { return n.indexOf(prefix) === 0 && n.indexOf('/', prefix.length) === -1; })
+          .map(function (n) { return n.slice(prefix.length); });
+      });
+    });
+  }
+
+  function startShowcase(names) {
+    var files = names.filter(function (n) { return MEDIA.test(n); })
+      .sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); })
+      .map(function (n) {
+        return { url: CDN + '/' + SITE.folder + '/' + encodeURIComponent(n), video: VIDEO.test(n) };
+      });
+    if (!files.length) { say('Put videos or images in the ' + SITE.folder + ' folder.'); return; }
+
+    stage.textContent = '';
+    var layers = [el('div', 'layer'), el('div', 'layer')];
+    layers.forEach(function (l) { stage.appendChild(l); });
+    var cur = 1, idx = -1, fails = 0, timer = null;
+
+    function next() {
+      clearTimeout(timer);
+      idx = (idx + 1) % files.length;
+      var f = files[idx];
+      var incoming = layers[1 - cur], outgoing = layers[cur];
+      incoming.textContent = '';
+      var node;
+      if (f.video) {
+        node = document.createElement('video');
+        node.muted = true;
+        node.playsInline = true;
+        node.preload = 'auto';
+        node.loop = files.length === 1;
+        node.controls = reduceMotion;
+      } else {
+        node = document.createElement('img');
+        node.alt = '';
+      }
+      node.className = 'media';
+      var shown = false;
+
+      function show() {
+        if (shown) return;
+        shown = true;
+        fails = 0;
+        incoming.classList.add('on');
+        outgoing.classList.remove('on');
+        cur = 1 - cur;
+        if (reduceMotion || files.length === 1 && !f.video) return;
+        if (f.video) {
+          node.play().catch(function () {});
+          if (files.length > 1) node.addEventListener('ended', next, { once: true });
+        } else {
+          timer = setTimeout(next, SITE.imageSeconds * 1000);
+        }
+      }
+      node.addEventListener(f.video ? 'loadeddata' : 'load', show);
+      node.addEventListener('error', function () {
+        if (shown) return;
+        shown = true;
+        fails++;
+        if (fails < files.length) next();
+        else say("Couldn't load the showcase files.");
+      });
+      node.src = f.url;
+      incoming.appendChild(node);
+    }
+    next();
+  }
+
+  if (!configured) {
+    say('Set your GitHub username in the page settings to show videos here.');
+  } else {
+    say('Loading showcase...');
+    listFiles().then(startShowcase).catch(function () { say("Couldn't load the showcase."); });
+  }
+
+  var LINKS = [
+    {
+      name: 'Auroras Workshop',
+      url: 'https://www.roblox.com/communities/10794252/Auroras-Workshop',
+      type: 'group',
+      groupId: 10794252,
+      fallback: { site: 'Roblox', title: "Aurora's Workshop", desc: 'A Roblox community.' }
+    },
+    {
+      name: 'Discord',
+      url: 'https://discord.gg/underbound',
+      shown: 'discord.gg/underbound',
+      type: 'discord',
+      code: 'underbound',
+      fallback: { site: 'Discord', title: 'Underbound Discord invite', desc: 'Discord server invite.' }
+    }
+  ];
+  var PROJECTS = [
+    {
+      name: 'Underbound',
+      url: 'https://www.roblox.com/games/130580316728867/Underbound',
+      type: 'game',
+      placeId: 130580316728867,
+      fallback: { site: 'Roblox', title: 'Underbound', desc: 'A Roblox game.' }
+    }
+  ];
+
+  var RBX = {
+    groups: 'https://groups.roproxy.com',
+    games: 'https://games.roproxy.com',
+    apis: 'https://apis.roproxy.com',
+    thumbs: 'https://thumbnails.roproxy.com'
+  };
+
+  function num(n) { return Number(n || 0).toLocaleString(); }
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function clip(s, max) {
+    return s.length > max ? s.slice(0, max).replace(/\s+\S*$/, '') + '...' : s;
+  }
+  function firstShot(res) {
+    var t = res && res.data && res.data[0] && res.data[0].thumbnails;
+    return t && t[0] && t[0].imageUrl || null;
+  }
+  function firstImage(res) {
+    return res && res.data && res.data[0] && res.data[0].imageUrl || null;
+  }
+
+  var loaders = {
+    group: function (it) {
+      return Promise.all([
+        getJSON(RBX.groups + '/v1/groups/' + it.groupId),
+        getJSON(RBX.thumbs + '/v1/groups/icons?groupIds=' + it.groupId + '&size=150x150&format=Png')
+      ]).then(function (r) {
+        var g = r[0];
+        return {
+          site: 'Roblox',
+          title: g.name,
+          stats: num(g.memberCount) + ' members',
+          desc: clean(g.description),
+          image: firstImage(r[1]),
+          bg: firstImage(r[1])
+        };
+      });
+    },
+    game: function (it) {
+      return getJSON(RBX.apis + '/universes/v1/places/' + it.placeId + '/universe').then(function (u) {
+        var id = u.universeId;
+        return Promise.all([
+          getJSON(RBX.games + '/v1/games?universeIds=' + id),
+          getJSON(RBX.thumbs + '/v1/games/icons?universeIds=' + id + '&size=256x256&format=Png'),
+          getJSON(RBX.thumbs + '/v1/games/multiget/thumbnails?universeIds=' + id + '&countPerUniverse=1&size=768x432&format=Png')
+            .catch(function () { return null; })
+        ]);
+      }).then(function (r) {
+        var g = r[0].data[0];
+        return {
+          site: 'Roblox',
+          title: g.name,
+          stats: num(g.playing) + ' playing, ' + num(g.visits) + ' visits',
+          desc: clean(g.description),
+          image: firstImage(r[1]),
+          bg: firstShot(r[2]) || firstImage(r[1])
+        };
+      });
+    },
+    discord: function (it) {
+      return getJSON('https://discord.com/api/v10/invites/' + it.code + '?with_counts=true').then(function (d) {
+        var g = d.guild || {};
+        return {
+          site: 'Discord',
+          title: g.name,
+          stats: num(d.approximate_member_count) + ' members, ' +
+                 num(d.approximate_presence_count) + ' online',
+          desc: clean(g.description),
+          image: g.icon ? 'https://cdn.discordapp.com/icons/' + g.id + '/' + g.icon + '.png?size=128' : null,
+          bg: g.banner ? 'https://cdn.discordapp.com/banners/' + g.id + '/' + g.banner + '.png?size=600'
+            : g.splash ? 'https://cdn.discordapp.com/splashes/' + g.id + '/' + g.splash + '.png?size=600'
+            : null
+        };
+      });
+    }
+  };
+
+  function fill(card, item, info) {
+    card.textContent = '';
+    if (info.bg) {
+      var bg = el('div', 'bg');
+      bg.style.backgroundImage = 'url("' + info.bg.replace(/"/g, '%22') + '")';
+      card.appendChild(bg);
+    }
+    var body = el('div', 'body');
+    body.appendChild(el('div', 'site', info.site));
+    var t = el('a', 'title', info.title);
+    t.href = item.url;
+    body.appendChild(t);
+    if (info.stats) body.appendChild(el('div', 'stats', info.stats));
+    if (info.desc) {
+      var full = info.desc;
+      var short = clip(full, 220);
+      var d = el('div', 'desc', short);
+      body.appendChild(d);
+      if (short !== full) {
+        var more = el('button', 'more', 'Read More...');
+        more.type = 'button';
+        var open = false;
+        more.addEventListener('click', function () {
+          open = !open;
+          d.textContent = open ? full : short;
+          more.textContent = open ? 'Read Less' : 'Read More...';
+        });
+        body.appendChild(more);
+      }
+    }
+    card.appendChild(body);
+    if (info.image) {
+      var img = el('img', 'thumb');
+      img.alt = '';
+      img.src = info.image;
+      img.addEventListener('error', function () { img.remove(); });
+      card.appendChild(img);
+    }
+  }
+
+  function showCard(box, item) {
+    var line = el('div', 'link');
+    var l = el('a', '', item.shown || item.url);
+    l.href = item.url;
+    line.appendChild(l);
+
+    var card = el('div', 'embed');
+    card.appendChild(el('div', 'desc state', 'Loading...'));
+
+    box.appendChild(line);
+    box.appendChild(card);
+
+    if (!item.cache) item.cache = loaders[item.type](item);
+    item.cache.then(function (info) {
+      fill(card, item, info);
+    }).catch(function () {
+      item.cache = null;
+      fill(card, item, item.fallback);
+      var warn = el('div', 'note', "Couldn't load live info, showing basic info.");
+      card.querySelector('.body').appendChild(warn);
+    });
+  }
+
+  function render(list, target) {
+    list.forEach(function (item) {
+      var li = el('li');
+      var a = el('a', '', item.name);
+      a.href = '#';
+      a.setAttribute('aria-expanded', 'false');
+      var box = el('div', 'url');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (box.firstChild) {
+          box.textContent = '';
+          a.setAttribute('aria-expanded', 'false');
+        } else {
+          showCard(box, item);
+          a.setAttribute('aria-expanded', 'true');
+        }
+      });
+      li.appendChild(a);
+      li.appendChild(box);
+      target.appendChild(li);
+    });
+  }
+
+  render(LINKS, document.getElementById('links'));
+  render(PROJECTS, document.getElementById('projects'));
+})();
+</script>
+</body>
+</html>
